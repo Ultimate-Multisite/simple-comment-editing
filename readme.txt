@@ -49,7 +49,7 @@ controls by bypassing SCE's server-side ownership or nonce checks.
 Use a new test comment in a private browser window, then purge the WordPress,
 proxy/CDN, and browser caches before every retest. For W3 Total Cache and
 similar tools, temporarily exclude `dist/sce-editing.js` and
-`dist/integrations-admin.js` from minification, combination, defer/delay, and
+`dist/integrations-settings.js` from minification, combination, defer/delay, and
 re-minification; purge and retest before adding optimizations back one at a
 time. Do not share cached authenticated or edit-author pages with other
 visitors. For Cloudflare, separately test script optimization, cached HTML,
