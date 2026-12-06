@@ -295,7 +295,7 @@ while testing:
 
 ```
 dist/sce-editing.js
-dist/integrations-admin.js
+dist/integrations-settings.js
 ```
 
 Purge the cache, load a newly created comment as its author, and confirm the
