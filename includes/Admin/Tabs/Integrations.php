@@ -100,7 +100,7 @@ class Integrations extends Tabs {
 			if ( empty( $sub_tab ) || $this->tab === $sub_tab ) {
 				wp_enqueue_script(
 					'sce-integrations',
-					Functions::get_plugin_url( 'dist/integrations-admin.js' ),
+					Functions::get_plugin_url( 'dist/integrations-settings.js' ),
 					array( 'wp-i18n' ),
 					Functions::get_plugin_version(),
 					true

@@ -4,8 +4,11 @@
  */
 import sendCommand from '../SendCommand';
 
-// get i18n variables.
-const { __, _n } = wp.i18n;
+/*
+ * i18n: call wp.i18n.__() and wp.i18n._n() directly. Do not destructure them
+ * into local variables: the minifier renames those, and WordPress.org can then
+ * no longer extract the strings from dist/sce-editing.js.
+ */
 
 // get hooks.
 const { addFilter, applyFilters, doAction } = wp.hooks;
@@ -309,8 +312,8 @@ const setup = () => {
 			// Get Days
 			if ( days >= 1 ) {
 				// Get days
-				text += days + ' ' + _n( 'day', 'days', days, 'simple-comment-editing' );
-				text += ' ' + __( 'and', 'simple-comment-editing' ) + ' ';
+				text += days + ' ' + wp.i18n._n( 'day', 'days', days, 'simple-comment-editing' );
+				text += ' ' + wp.i18n.__( 'and', 'simple-comment-editing' ) + ' ';
 				minute_to_seconds -= days * 86400;
 			}
 
@@ -318,8 +321,8 @@ const setup = () => {
 			hours = Math.floor( minute_to_seconds / 3600 ) % 24;
 			if ( hours >= 0 ) {
 				if ( hours > 0 ) {
-					text += hours + ' ' + _n( 'hour', 'hours', hours, 'simple-comment-editing' );
-					text += ' ' + __( 'and', 'simple-comment-editing' ) + ' ';
+					text += hours + ' ' + wp.i18n._n( 'hour', 'hours', hours, 'simple-comment-editing' );
+					text += ' ' + wp.i18n.__( 'and', 'simple-comment-editing' ) + ' ';
 				}
 				minute_to_seconds -= hours * 3600;
 			}
@@ -328,16 +331,16 @@ const setup = () => {
 			currentMinutes = Math.floor( minute_to_seconds / 60 ) % 60;
 			minute_to_seconds -= currentMinutes;
 			if ( minutes > 0 ) {
-				text += currentMinutes + ' ' + _n( 'minute', 'minutes', currentMinutes, 'simple-comment-editing' );
+				text += currentMinutes + ' ' + wp.i18n._n( 'minute', 'minutes', currentMinutes, 'simple-comment-editing' );
 			}
 
 			// Get seconds
 			if ( seconds > 0 ) {
-				text += ' ' + __( 'and', 'simple-comment-editing' ) + ' ';
-				text += seconds + ' ' + _n( 'second', 'seconds', seconds, 'simple-comment-editing' );
+				text += ' ' + wp.i18n.__( 'and', 'simple-comment-editing' ) + ' ';
+				text += seconds + ' ' + wp.i18n._n( 'second', 'seconds', seconds, 'simple-comment-editing' );
 			}
 		} else {
-			text += seconds + ' ' + _n( 'second', 'seconds', seconds, 'simple-comment-editing' );
+			text += seconds + ' ' + wp.i18n._n( 'second', 'seconds', seconds, 'simple-comment-editing' );
 		}
 		/**
 		 * JSFilter: sce.comment.timer.text
@@ -352,7 +355,7 @@ const setup = () => {
 		 * @param  int    number of minutes left
 		 * @param  int    seconds left
 		 */
-		text = applyFilters( 'sce.comment.timer.text', text, _n( 'day', 'days', days, 'simple-comment-editing' ), _n( 'hour', 'hours', hours, 'simple-comment-editing' ), _n( 'minute', 'minutes', currentMinutes, 'simple-comment-editing' ), _n( 'second', 'seconds', seconds, 'simple-comment-editing' ), days, hours, currentMinutes, seconds );
+		text = applyFilters( 'sce.comment.timer.text', text, wp.i18n._n( 'day', 'days', days, 'simple-comment-editing' ), wp.i18n._n( 'hour', 'hours', hours, 'simple-comment-editing' ), wp.i18n._n( 'minute', 'minutes', currentMinutes, 'simple-comment-editing' ), wp.i18n._n( 'second', 'seconds', seconds, 'simple-comment-editing' ), days, hours, currentMinutes, seconds );
 		return text;
 	};
 

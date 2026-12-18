@@ -46,7 +46,7 @@ module.exports = ( env ) => {
 			},
 			devtool: 'production' === env.mode ? false : 'source-map',
 			entry: {
-				'integrations-admin': [ './src/js/react/views/integrations/index.js' ],
+				'integrations-settings': [ './src/js/react/views/integrations/index.js' ],
 				'sce-editing': [ './src/js/comment-editing/editing.js' ],
 
 			},

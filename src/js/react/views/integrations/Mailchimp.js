@@ -17,7 +17,12 @@ import sendCommand from '../../../SendCommand';
 import CircularExclamationIcon from '../../components/icons/CircularExplanation';
 import Notice from '../../components/Notice';
 
-const { __, sprintf } = wp.i18n;
+/*
+ * i18n: call wp.i18n.__() directly. Do not destructure it into a local
+ * variable: the minifier renames it, and WordPress.org can then no longer
+ * extract the strings from dist/integrations-settings.js.
+ */
+const { sprintf } = wp.i18n;
 
 const retrieveAvatarOptions = () => {
 	return sendCommand( 'sce_get_mailchimp_options', {
@@ -31,7 +36,7 @@ const Mailchimp = ( props ) => {
 		<Suspense
 			fallback={
 				<>
-					<h2>{ __( 'Mailchimp', 'simple-comment-editing' ) }</h2>
+					<h2>{ wp.i18n.__( 'Mailchimp', 'simple-comment-editing' ) }</h2>
 					<BeatLoader
 						color={ '#9c68b0' }
 						loading={ true }
@@ -157,7 +162,7 @@ const Interface = ( props ) => {
 						apiKey: '',
 						mailchimpLists: [],
 						selectedList: '',
-						signUpLabel: __( 'Sign Up for Updates', 'simple-comment-editing' ),
+						signUpLabel: wp.i18n.__( 'Sign Up for Updates', 'simple-comment-editing' ),
 					} );
 					setTimeout( () => {
 						setIsReset( false );
@@ -176,7 +181,7 @@ const Interface = ( props ) => {
 		}
 		return (
 			<tr>
-				<th scope="row">{ __( 'Sign Up Label', 'simple-comment-editing' ) }</th>
+				<th scope="row">{ wp.i18n.__( 'Sign Up Label', 'simple-comment-editing' ) }</th>
 				<td>
 					<Controller
 						name="signUpLabel"
@@ -185,13 +190,13 @@ const Interface = ( props ) => {
 						render={ ( { field } ) => (
 							<TextControl
 								{ ...field }
-								label={ __( 'Sign-up Label', 'simple-comment-editing' ) }
+								label={ wp.i18n.__( 'Sign-up Label', 'simple-comment-editing' ) }
 								className={ classNames( 'qdlx-admin__text-control', {
 									'has-error': 'required' === errors.signUpLabel?.type,
 									'is-required': true,
 								} ) }
 								aria-required="true"
-								help={ __(
+								help={ wp.i18n.__(
 									'This text will be shown in the comment section when a user leaves a comment.',
 									'simple-comment-editing'
 								) }
@@ -200,7 +205,7 @@ const Interface = ( props ) => {
 					/>
 					{ 'required' === errors.signUpLabel?.type && (
 						<Notice
-							message={ __( 'This field is a required field.', 'simple-comment-editing' ) }
+							message={ wp.i18n.__( 'This field is a required field.', 'simple-comment-editing' ) }
 							status="error"
 							politeness="assertive"
 							inline={ true }
@@ -218,20 +223,20 @@ const Interface = ( props ) => {
 		}
 		return (
 			<tr>
-				<th scope="row">{ __( 'Sign Up Checkbox', 'simple-comment-editing' ) }</th>
+				<th scope="row">{ wp.i18n.__( 'Sign Up Checkbox', 'simple-comment-editing' ) }</th>
 				<td>
 					<Controller
 						name="checkboxEnabled"
 						control={ control }
 						render={ ( { field: { onChange, value } } ) => (
 							<ToggleControl
-								label={ __( 'Sign Up Checkbox Checked', 'simple-comment-editing' ) }
+								label={ wp.i18n.__( 'Sign Up Checkbox Checked', 'simple-comment-editing' ) }
 								className="sce-admin__toggle-control"
 								checked={ value }
 								onChange={ ( boolValue ) => {
 									onChange( boolValue );
 								} }
-								help={ __(
+								help={ wp.i18n.__(
 									'Check the newsletter checkbox by default (not recommended).',
 									'simple-comment-editing'
 								) }
@@ -251,7 +256,7 @@ const Interface = ( props ) => {
 
 		return (
 			<tr>
-				<th scope="row">{ __( 'Mailchimp Lists', 'simple-comment-editing' ) }</th>
+				<th scope="row">{ wp.i18n.__( 'Mailchimp Lists', 'simple-comment-editing' ) }</th>
 				<td>
 					<Controller
 						name="mailchimpLists"
@@ -259,8 +264,8 @@ const Interface = ( props ) => {
 						rules={ { required: true } }
 						render={ ( { field: { onChange, value } } ) => (
 							<RadioControl
-								label={ __( 'Select a default list', 'simple-comment-editing' ) }
-								help={ __(
+								label={ wp.i18n.__( 'Select a default list', 'simple-comment-editing' ) }
+								help={ wp.i18n.__(
 									'Select a default list that will be used for your newsletter prompt',
 									'simple-comment-editing'
 								) }
@@ -283,7 +288,7 @@ const Interface = ( props ) => {
 					/>
 					{ 'required' === errors.selectedList?.type && (
 						<Notice
-							message={ __( 'This field is a required field.', 'simple-comment-editing' ) }
+							message={ wp.i18n.__( 'This field is a required field.', 'simple-comment-editing' ) }
 							status="error"
 							politeness="assertive"
 							inline={ true }
@@ -304,7 +309,7 @@ const Interface = ( props ) => {
 		// Output server prefix in readonly mode.
 		return (
 			<tr>
-				<th scope="row">{ __( 'Server Prefix', 'simple-comment-editing' ) }</th>
+				<th scope="row">{ wp.i18n.__( 'Server Prefix', 'simple-comment-editing' ) }</th>
 				<td>
 					<Controller
 						name="mailchimpServerPrefix"
@@ -312,14 +317,14 @@ const Interface = ( props ) => {
 						rules={ { required: true } }
 						render={ ( { field } ) => (
 							<TextControl
-								label={ __( 'Mailchimp Server Prefix', 'simple-comment-editing' ) }
+								label={ wp.i18n.__( 'Mailchimp Server Prefix', 'simple-comment-editing' ) }
 								{ ...field }
 								className={ classNames( 'qdlx-admin__text-control', {
 									'has-error': 'required' === errors.apiKey?.type,
 									'is-required': true,
 								} ) }
 								disabled={ true }
-								help={ __(
+								help={ wp.i18n.__(
 									'A server prefix is automatically generated for API access.',
 									'simple-comment-editing'
 								) }
@@ -335,7 +340,7 @@ const Interface = ( props ) => {
 	const getAPIKey = () => {
 		return (
 			<tr>
-				<th scope="row">{ __( 'API Key', 'simple-comment-editing' ) }</th>
+				<th scope="row">{ wp.i18n.__( 'API Key', 'simple-comment-editing' ) }</th>
 				<td>
 					<Controller
 						name="apiKey"
@@ -343,13 +348,13 @@ const Interface = ( props ) => {
 						rules={ { required: true } }
 						render={ ( { field } ) => (
 							<TextControl
-								label={ __( 'Mailchimp API Key', 'simple-comment-editing' ) }
+								label={ wp.i18n.__( 'Mailchimp API Key', 'simple-comment-editing' ) }
 								{ ...field }
 								className={ classNames( 'qdlx-admin__text-control', {
 									'has-error': 'required' === errors.apiKey?.type,
 									'is-required': true,
 								} ) }
-								help={ __(
+								help={ wp.i18n.__(
 									'Enter your Mailchimp API Key in order to choose a default list.',
 									'simple-comment-editing'
 								) }
@@ -359,7 +364,7 @@ const Interface = ( props ) => {
 					/>
 					{ 'required' === errors.apiKey?.type && (
 						<Notice
-							message={ __( 'This field is a required field.', 'simple-comment-editing' ) }
+							message={ wp.i18n.__( 'This field is a required field.', 'simple-comment-editing' ) }
 							status="error"
 							politeness="assertive"
 							inline={ true }
@@ -368,7 +373,7 @@ const Interface = ( props ) => {
 					) }
 					{ 'noLists' === errors.apiKey?.type && (
 						<Notice
-							message={ __(
+							message={ wp.i18n.__(
 								'No Mailchimp lists for the API key were found.',
 								'simple-comment-editing'
 							) }
@@ -395,29 +400,29 @@ const Interface = ( props ) => {
 
 	const getSaveText = () => {
 		if ( saving ) {
-			return __( 'Saving…', 'simple-comment-editing' );
+			return wp.i18n.__( 'Saving…', 'simple-comment-editing' );
 		}
 		if ( isSaved ) {
-			return __( 'Saved', 'simple-comment-editing' );
+			return wp.i18n.__( 'Saved', 'simple-comment-editing' );
 		}
-		return __( 'Save Mailchimp Options', 'simple-comment-editing' );
+		return wp.i18n.__( 'Save Mailchimp Options', 'simple-comment-editing' );
 	};
 
 	const getResetText = () => {
 		if ( resetting ) {
-			return __( 'Disconnecting…', 'simple-comment-editing' );
+			return wp.i18n.__( 'Disconnecting…', 'simple-comment-editing' );
 		}
 		if ( isReset ) {
-			return __( 'Disconnected', 'simple-comment-editing' );
+			return wp.i18n.__( 'Disconnected', 'simple-comment-editing' );
 		}
-		return __( 'Disconnect From Mailchimp', 'simple-comment-editing' );
+		return wp.i18n.__( 'Disconnect From Mailchimp', 'simple-comment-editing' );
 	};
 
 	return (
 		<>
-			<h2>{ __( 'Mailchimp', 'simple-comment-editing' ) }</h2>
+			<h2>{ wp.i18n.__( 'Mailchimp', 'simple-comment-editing' ) }</h2>
 			<p className="description">
-				{ __(
+				{ wp.i18n.__(
 					'When someone leaves a comment, they can be given the option to subscribe to your newsletter on Mailchimp.',
 					'simple-comment-editing'
 				) }
@@ -426,21 +431,21 @@ const Interface = ( props ) => {
 				<table className="form-table">
 					<tbody>
 						<tr>
-							<th scope="row">{ __( 'Mailchimp', 'simple-comment-editing' ) }</th>
+							<th scope="row">{ wp.i18n.__( 'Mailchimp', 'simple-comment-editing' ) }</th>
 							<td>
 								<Controller
 									name="enableMailchimp"
 									control={ control }
 									render={ ( { field: { onChange, value } } ) => (
 										<ToggleControl
-											label={ __( 'Enable Mailchimp', 'simple-comment-editing' ) }
+											label={ wp.i18n.__( 'Enable Mailchimp', 'simple-comment-editing' ) }
 											className="sce-admin__toggle-control"
 											checked={ value }
 											onChange={ ( boolValue ) => {
 												//setShowButtonOptions( boolValue );
 												onChange( boolValue );
 											} }
-											help={ __(
+											help={ wp.i18n.__(
 												'Enable or Disable the Mailchimp Integration.',
 												'simple-comment-editing'
 											) }
@@ -498,7 +503,7 @@ const Interface = ( props ) => {
 				</div>
 				{ hasErrors() && (
 					<Notice
-						message={ __(
+						message={ wp.i18n.__(
 							'There are form validation errors. Please correct them above.',
 							'simple-comment-editing'
 						) }
@@ -508,14 +513,14 @@ const Interface = ( props ) => {
 				) }
 				{ isSaved && (
 					<Notice
-						message={ __( 'Your settings have been saved.', 'simple-comment-editing' ) }
+						message={ wp.i18n.__( 'Your settings have been saved.', 'simple-comment-editing' ) }
 						status="success"
 						politeness="assertive"
 					/>
 				) }
 				{ isReset && (
 					<Notice
-						message={ __( 'Your settings have been reset.', 'simple-comment-editing' ) }
+						message={ wp.i18n.__( 'Your settings have been reset.', 'simple-comment-editing' ) }
 						status="success"
 						politeness="assertive"
 					/>
