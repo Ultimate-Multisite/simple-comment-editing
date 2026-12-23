@@ -41,7 +41,7 @@
     "@wordpress/eslint-plugin": "^14.8.0",
     "@wordpress/i18n": "^6.30.0",
     "@wordpress/prettier-config": "^2.18.0",
-    "axios": "^1.21.0",
+    "axios": "^1.22.0",
     "babel-loader": "^8.2.5",
     "classnames": "^2.3.1",
     "css-loader": "^5.2.4",
